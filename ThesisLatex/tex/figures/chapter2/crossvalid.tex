@@ -1,0 +1,32 @@
+\begin{figure}
+  \centering
+   \begin{tikzpicture}
+        \draw[step=1cm,black,thick, label=below:text] (0,0) grid (3,1);
+        \fill[gray] (0,0) rectangle (1,1);
+        \node at (+0.5,+0.5) {V};
+        \node at (+1.5,+0.5) {T};
+        \node at (+2.5,+0.5) {T};
+        \end{tikzpicture}
+        \hfill
+         \begin{tikzpicture}
+        \draw[step=1cm,black,thick, label=below:text] (0,0) grid (3,1);
+        \fill[gray] (1,0) -- (2,0) rectangle (1,1);
+        \node at (+0.5,+0.5) {T};
+        \node at (+1.5,+0.5) {V};
+        \node at (+2.5,+0.5) {T};
+        \end{tikzpicture}
+        \hfill
+        \begin{tikzpicture}
+        \draw[step=1cm,black,thick, label=below:text] (0,0) grid (3,1);
+        \fill[gray] (2,0) -- +(0, 1) -- +(1, 1) -- +(1,0) -- cycle;
+        \node at (+0.5,+0.5) {T};
+        \node at (+1.5,+0.5) {T};
+        \node at (+2.5,+0.5) {V};
+        \end{tikzpicture}
+
+        
+        \caption{Represents the cross validation method for $k=3$. Therefore, we split the dataset in $k$ parts and use one part as validation $V$ and the others for training $T$. Afterwards, the order of the parts switch round robin.}
+  \label{Chap2:crossvalid}
+
+\end{figure}%
+

@@ -1,0 +1,11 @@
+\chapter{Related Work}
+
+The idea of embedding text into a vector space to solve different language-based tasks is not a previously introduced research area. Since the beginning of the field of \ac{AI} in the 1940s, text processing has been omnipresent. In 2001 Yoshua Bengio built the first neural language model with a feed-forward neural network and created the fundamental architecture to solve different \ac{NLP} tasks \autocite{khyani2001interpretation}. One example is the first \ac{NLP} voice assistant \enquote{Siri} introduced by Apple in 2011. 
+Disregarding the specific NLP task to be solved, the main achievement of this work is the accurate embedding of natural language.
+Besides the enormous successes of \ac{NLP}, most algorithms have their limits. So it is not surprising that language processing received a new boom with the invention of transformer networks in 2016 using the attention mechanism to overcome these limits \autocite{vaswani2017attention}.
+
+The second aspect of this thesis is the comparison of news articles, in other words, the embeddings of the articles. In contrast, working with the first neural language models in the 2000s, the trivial frequency calculation with \ac{TF-IDF} performs better and more accurately than the slow neural networks. First, neural networks gain the upper hand with \acp{RNN} and transformers. With these embeddings, computing semantic similarities with cosine similarity or euclidean distance is a simple task.
+
+When comparing two documents, we must determine which kind of document we have in front of us. The comparison of one sentence is not equal to the processing of a whole document. Besides the length, the articles' content impacts the performance of the similarity check. For example, comparing a scientific paper and comparing a blog article requires a different vocabulary. Furthermore, the application is different from other document comparisons in the context of news articles and with a focus on human rights violations. Therefore, we need more than the state-of-the-art model to achieve a satisfactory solution. Different approaches need to be tested and evaluated for this specific use case, such as different methods for pre-processing data, embedding methods, or similarity calculations. Only after this evaluation, the fitting algorithm can be implemented and used for incoming data.
+
+

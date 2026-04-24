@@ -1,0 +1,51 @@
+\begin{figure}
+  \centering
+   \begin{tikzpicture}[shorten >=1pt,->,node distance=2cm]
+       \tikzstyle{label} = [rectangle, rounded corners, minimum width=1cm, minimum height=1cm,text centered, draw=black, fill=black!30]
+      \tikzstyle{neuron} = [circle,draw=black, fill=black!30,minimum size=20pt,inner sep=0pt]
+      \tikzstyle{every pin edge}=[<-,shorten <=1pt]
+        \node (hidden) [label] {$A$};
+        \node (input) [neuron, below of=hidden] {$x_{t}$};
+        \node (output) [neuron, above of=hidden] {$h_{t}$};
+        \node (p1) [right of=hidden, node distance=1cm] {};
+        \node (c1) at (-1.3,0.5) {$c_{t}$};
+         \node (p2) [ above of=p1, node distance=1cm] {};
+        \node (p3) [ left of=p2, node distance=2cm] {};
+       \node (p4) [ below of=p3, node distance=1cm] {};
+        
+    
+        \path (input) edge (hidden.south);
+         \path (hidden) edge (output.south);
+          \draw (hidden.east)[rounded corners] -- (p1.center) -- (p2.center) --(p3.center) -- (p4.center) -- (hidden.west);
+          
+          \node (c) [ right of=p1, node distance=1cm] {$=$};
+        \foreach \fig in {0,...,2}{
+                \node (c) [label,right of=c] {$A$};
+                \node (input) [neuron, below of=c] {$x_{\fig}$};
+                \node (output) [neuron, above of=c] {$h_{\fig}$};
+                
+                \path (input) edge (c.south);
+                 \path (c) edge (output.south);
+                 
+               
+                 \ifthenelse{\equal{\fig}{2}}
+                       {\node (tmp) [right of=c, node distance=2.6cm] {};}
+                       { \node (tmp) [right of=c, node distance=1.6cm] {};}
+                         \path (c.east) edge (tmp.west);
+    }
+                \node (c) [label,right of=c, node distance=3cm] {$A$};
+                \node (input) [neuron, below of=c] {$x_{t}$};
+                \node (output) [neuron, above of=c] {$h_{t}$};
+                
+                \path (input) edge (c.south);
+                 \path (c) edge (output.south);
+
+
+    \end{tikzpicture}
+
+
+        \caption{Overview of the architecture of a \ac{RNN}. On the left side the generalized network can be seen where the input ($x_{t}$) passed in the network ($A$) and predict a value ($h_{t}$) like a feed-forward network. Additional a hidden state ($c_{t}$) is handed over to the next step of processing. As we can think of a \ac{RNN} as endless deep we can unfold the network as shown on the right side. The hand over will be done for every time step ($t$) until all data has passed in. }
+  \label{Chap2:rnn}
+
+\end{figure}%
+

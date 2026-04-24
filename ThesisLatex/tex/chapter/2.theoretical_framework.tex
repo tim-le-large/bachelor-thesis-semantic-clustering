@@ -1,0 +1,462 @@
+\chapter{Theoretical Framework}
+
+This chapter introduces basic knowledge when working with \acp{ANN}. Therefore, we firstly focus on the essential architectures of \acp{ANN} like feed-forward networks (\ref{FFN}) which are essential for understanding subsequent aspects in \ac{NLP}. Furthermore, we will deal with machine learning algorithms like backpropagation (\ref{backpropagation}) and different possibilities to work with data. Finally, the chapter \ac{NLP} (\ref{NLP}) discusses thereon, especially the area of processing, representing, and comparing texts.
+
+\section{Artificial Neural Networks}
+
+% Why NNs? Motivation?
+A current approach when processing data like audio, pictures, or texts is using \acp{ANN}. Their architecture allows us to solve complex tasks like the given problem of comparing documents in the context of their semantic similarity. Therefore, gaining knowledge of their operating principles is indispensable when inspecting the fundamental architectures like feed-forward networks and \acp{RNN}.
+
+We can classify the research of \ac{AI}  into the following areas (\autoref{Chap2:Distribution}). Besides classic \ac{AI} that simulates human intelligence by hard-coding logical rules, machine learning tries to generate these rules automatically. Next to optimization algorithms, e.g., Hill Climbing or Evolutionary Algorithm, Neural Networks are located within this machine learning chapter. Feed-forward networks and \acp{RNN} are the essential architectures to capture for the different solutions we will focus on subsequently.
+
+
+\input{tex/figures/chapter2/distribution}
+
+\subsection{Feedforward networks}
+\label{FFN}
+The smallest unit in an \ac{ANN} is the neuron, as Heaton describes in his comprehensive book on deep learning \autocite{Goodfellow-et-al-2016}. Its only task is to store a value that we recalculate over time. We can group neurons into layers and connect these neurons between layers. The main layers are the input and output layers. Often we connect all neurons, namely a fully connected network. These connections, called weights, have a different impact on calculating the output. 
+
+Additionally, we add another neuron called bias to every layer except the output layer. The bias is always one and represents the intercept added in a linear equation. \autoref{Chap2:SimpleNN} shows a basic example of a feed-forward network (unidirectional from left to right) where we can calculate the weighted sum, also known as activity, for the output $\varphi_{o}$ as shown in the following:
+
+\input{tex/figures/chapter2/simpleNN}
+
+\begin{flalign*}
+\varphi_{o} = (i_{1} \cdot w_{1}) + (i_{2} \cdot w_{2}) + b
+\end{flalign*}
+
+
+We can manipulate the sum with a so-called transfer function $\sigma$. The manipulation could for example be normalizing it or setting a specific threshold. The most common transfer function is the linear one which keeps the activity unaffected. It has the limitation that the XOR function is not possible in contrast to the AND, OR, and NOT functions, because to classify the inputs  for XOR, two linear separations are needed. The hyperbolic tangent function (\autoref{Chap2:ht}) or the \ac{ReLu} (\autoref{Chap2:relu}) are examples of other transfer functions. After transferring the activity we receive an output $o$ which the neuron stores \autocite{Goodfellow-et-al-2016}:
+
+\input{tex/figures/chapter2/tf}
+
+\begin{flalign*}
+o = \sigma(\varphi_{o})
+\end{flalign*}
+
+We could generalize the calculation for every layer $a$ in an \ac{ANN}:
+
+\begin{flalign*}
+a^{(1)} = \sigma(Wa^{(0)} + b)
+\end{flalign*}
+
+The weights are initialized randomly, and thus the output results in random values. The only option to optimize the network is to adapt the weights until the output is correct. We call this process learning. For the McCulloch-Pitts-Neuron, a human has to set the weights manually. Foremost, Rosenblatt developed the first model that optimizes its weights by itself \autocite{rosenblatt1958perceptron}. Later architectures apply the stochastic gradient descent that calculates how the weights should be adapted. This process is fundamental for backpropagation (\ref{backpropagation}) which is used to train most \acp{ANN} nowadays \autocite{Goodfellow-et-al-2016}. After adjusting the weights as well as possible, the network can predict output for some input values it has not seen before.
+
+We can expand the network to a multi-layer one for more complex tasks. We do so by adding more layers between the existing ones arbitrarily. These layers are then called hidden layers.
+
+\subsection{Machine Learning}
+The success of \acp{ANN} is owed to their learning ability. This ability has a long history, from the first optimization algorithms to backpropagation. This learning is called machine learning and is used not only used for \acp{ANN} \autocite{mitchell1997machine}.
+
+In general, we can distribute learning in three different parts:
+\begin{enumerate}
+    \item Reinforcement learning: Optimizing while getting punishment or reward for the decision of the environment.
+    \item Supervised learning: The environment gets labeled data, i.e., every input vector has the correct output given. Based on the difference between the target and the predicted output, we can calculate its performance and adjust its parameters. We use this learning in neural networks and will discuss it more in-depth later (\ref{backpropagation}).
+    \item Unsupervised learning: In contrast to supervised learning, this method needs no labels. Without these labels, the algorithm can only group input data. We could use this approach for classifying. 
+\end{enumerate}
+
+\paragraph{Gradient descent}
+\label{optimization}
+For optimization, we can use different mathematical approaches (see figure \ref{Chap2:Optimization}). Besides methods like linear regression, we will introduce gradient descent which is essential for backpropagation \autocite{mitchell1997machine}.
+\input{tex/figures/chapter2/optimization}
+For this method, we need to measure the performance of the task. We use the mean squared error, which uses the target value $t$ and the tangible output value $O$ to calculate an error $E$:
+
+\begin{flalign*}
+E = \frac{1}{2} (O - t)^2
+\end{flalign*}
+
+
+Optimization involves either minimization or maximization of a function $f(x)$ by adjusting $x$. In our example, we want to minimize the mean squared error. 
+
+We use the gradient of the function to find a minimum. Therefore, we calculate the derivation for the error (see figure \ref{Chap2:gradient}). Usually, we start with a random $x$ and thus get a random $f(x)$ in return. For learning, we adjust $x$ iterative for every step while calculating the derivation of $x$. Overall we have three options in a parabola:
+\begin{enumerate}
+    \item The derivative is $0$: We reached a minimum.
+    \item The derivation is negative: The minimum is on the left side, and we need to increase $x$.
+    \item The derivation is positive: Then the minimum is on the right side, and we need to decrease $x$.
+\end{enumerate}
+
+\input{tex/figures/chapter2/gradient}
+
+To summarize, we have to change $x$ by adding $-f'(x)$ to it until we arrive at $f'(x)=0$. This procedure is called gradient descent. This process has some limitations:
+\begin{itemize}
+    \item Local minima: Gradient descent cannot tell different minima apart and may return a local minimum.
+    \item Flat plateau: If the error function has flat areas, the derivative keeps very low, and adjusting $x$ is minimal. Thus the algorithm never finds the global minimum.
+    \item Oscillation/leaving deep gaps: When the derivation is too big, the adjustment results in oscillation in a gap or leaving good minima.
+\end{itemize}
+
+There are many solutions to handle these problems. For example, a constant, e.g., $0.1$, could be added to the derivative to overcome plateaus.
+
+\paragraph{Backpropagation}
+\label{backpropagation}
+As mentioned previously, the process of learning is the minimizing of the cost function $C(w_{0},w_{1}...w_{n})$. However, finding the global minimum of the cost function is not trivial because of its high dimensionality caused by the increasing number of weights for large neural networks. Therefore, we use gradient descent to optimize the parameters (weights) to minimize the cost function. This process in an \ac{ANN} is called backpropagation and handles the non-trivial calculation of the weight changes backward through the network \autocite{Nielsen2015}.
+To break down the complexity, we are looking at a simple network while only looking at the last layer referring to \autocite{Nielsen2015}. Figure \ref{Chap2:BackpropNN} shows a generalized \ac{ANN} which initializes some variables we will use to determine backpropagation. 
+\input{tex/figures/chapter2/backprop_nn}
+
+The following formulas are the basis with a focus on the last layer.
+
+The weighted sum:
+\begin{flalign}\label{ws}
+z^{(L)} = w^{(L)}a^{(L-1)} + b^{(L)}
+\end{flalign}
+The activity:
+\begin{flalign}\label{ac}
+a^{(L)} = \sigma{(z^{(L)})}
+\end{flalign}
+The cost function with mean squared error for training example $0$:
+\begin{flalign}\label{cf}
+C_{0}=(a^{(L)} - y)^{2}
+\end{flalign}
+
+Figure \ref{Chap2:BackpropChain} shows how the previous formulas are chained from the weighted sum until the cost function. This procedure represents the forward calculation through the network. 
+\input{tex/figures/chapter2/backprop_chain}
+If we want to propagate the error backward, we need to know how sensitive the cost function is to weight changes. Alternatively, what is the derivative of the cost function concerning the weights:
+
+\begin{flalign*}
+\frac{\delta{C_{0}}}{\delta{w^{(L)}}}
+\end{flalign*}
+
+We can trace back figure \ref{Chap2:BackpropChain} to dissolve this derivative:
+
+\begin{flalign}
+\frac{\delta{C_{0}}}{\delta{w^{(L)}}} = \frac{\delta{z^{(L)}}}{\delta{w^{(L)}}} 
+\frac{\delta{a^{(L)}}}{\delta{z^{(L)}}} \frac{\delta{C_{0}}}{\delta{a^{(L)}}} \label{dif_weights}
+\end{flalign}
+
+With the previous formulas \eqref{ws},\eqref{ac} and \eqref{cf} we can calculate following derivatives:
+
+\begin{flalign}
+\frac{\delta{z^{(L)}}}{\delta{w^{(L)}}} & = a^{(L-1)}\label{d_z} \\
+\frac{\delta{a^{(L)}}}{\delta{z^{(L)}}} & = \sigma'{(z^{(L)})}\label{d_a} \\ 
+\frac{\delta{C_{0}}}{\delta{a^{(L)}}} & = 2(a^{(L)} - y)  \label{d_C}
+\end{flalign}
+
+With \eqref{d_z}, \eqref{d_a} and \eqref{d_C} inserted into \eqref{dif_weights}:
+
+\begin{flalign*}
+\frac{\delta{C_{0}}}{\delta{w^{(L)}}} & = a^{(L-1)}\sigma'{(z^{(L)})}2(a^{(L)} - y)
+\end{flalign*}
+
+Because this solution is only for one training example $0$, we need to sum up the weight changes for all examples $k$:
+
+\begin{flalign*}
+\frac{\delta{C}}{\delta{w^{(L)}}} = \frac{1}{n}\sum_{k=0}^{n-1}\frac{\delta{C_{k}}}{\delta{w^{(L)}}}
+\end{flalign*}
+
+The sensitivity of the cost function to the bias is almost identical:
+
+\begin{flalign*}
+\frac{\delta{C_{0}}}{\delta{b^{(L)}}} = \frac{\delta{z^{(L)}}}{\delta{b^{(L)}}} 
+\frac{\delta{a^{(L)}}}{\delta{z^{(L)}}} \frac{\delta{C_{0}}}{\delta{a^{(L)}}} 
+\end{flalign*}
+
+with 
+
+\begin{flalign*}
+\frac{\delta{z^{(L)}}}{\delta{b^{(L)}}} = 1
+\end{flalign*}
+
+The sensitivity of the previous layers can be calculated with the following:
+
+\begin{flalign*}
+\frac{\delta{C_{0}}}{\delta{a^{(L-1)}}} = \frac{\delta{z^{(L)}}}{\delta{a^{(L-1)}}} 
+\frac{\delta{a^{(L)}}}{\delta{z^{(L)}}} \frac{\delta{C_{0}}}{\delta{a^{(L)}}} 
+\end{flalign*}
+
+where
+
+\begin{flalign*}
+\frac{\delta{z^{(L)}}}{\delta{a^{(L-1)}}} = w^{(L)}
+\end{flalign*}
+
+We can expand the idea to multiple neurons with this simple example for only one neuron in every layer. This expansion can be done by only keeping track of an additional index. Assuming the neurons in layer $L-1$ will be indexed with $k$ and the neurons in layer $L$ with index $j$. Then the weight $W^{(L)}$ is now separated in $W_{jk}^{(L)}$, concluding with the following sensitivity:
+
+\begin{flalign*}
+\frac{\delta{C_{0}}}{\delta{w_{jk}^{(L)}}} = \frac{\delta{z_{j}^{(L)}}}{\delta{w_{jk}^{(L)}}} 
+\frac{\delta{a_{j}^{(L)}}}{\delta{z_{j}^{(L)}}} \frac{\delta{C_{0}}}{\delta{a_{j}^{(L)}}} 
+\end{flalign*}
+
+Summarized, we now can calculate the weight adjustment with the help of the target and the cost function. 
+
+For performance reasons, the gradient descent is not calculated for the whole input simultaneously. Therefore, the input examples are split into batches with arbitrary sizes. The backpropagation is only calculated after the network has seen all examples from one batch. With batches, the descent is not as efficient to get downhill but much faster, as shown in figure \ref{Chap2:batches}.
+\input{tex/figures/chapter2/batches}
+    
+\paragraph{ADAM Optimizer}
+Gradient descent also has some limitations, as mentioned earlier (\ref{optimization}). Therefore, we will use the \ac{ADAM} optimizer, which is used to overcome some limitations. \ac{ADAM} is a combination of the momentum optimizer and the \ac{RMSProp} optimizer \autocite{kingma2014adam}.
+
+The momentum speeds up the learning while reducing the oscillation (noise) of the gradient descent. The reduction is achieved by an exponentially decaying average of past gradients \autocite{rumelhart1988parallel}. Assuming we have calculated $\delta{w}$ and $\delta{b}$ previously for iteration $t$ and initiate $V_{\delta{w}}=0$ and $V_{\delta{b}}=0$ the momentum is calculated as follows:
+
+\begin{flalign*}
+V_{\delta{w}} & =\beta_{1} V_{\delta{w}} + (1-\beta_{1})\cdot\delta{w} \\
+V_{\delta{b}} & =\beta_{1} V_{\delta{b}} + (1-\beta_{1})\cdot \delta{b}
+\end{flalign*}
+
+The \ac{RMSProp} is used not to decay the learning rate too quickly, preventing convergence \autocite{riedmiller1993direct}. It is calculated with $S_{\delta{w}}=0$ and $S_{\delta{b}}=0$ for iteration $t$ with:
+
+\begin{flalign*}
+S_{\delta{w}} & =\beta_{2}  S_{\delta{w}} + (1-\beta_{2})\cdot\delta{w}^{2} \\
+S_{\delta{b}} & =\beta_{2}  S_{\delta{b}} + (1-\beta_{2})\cdot\delta{b}^{2}
+\end{flalign*}
+
+Because the initial values for $\beta_{1}$ and $\beta_{2}$ are recommended to be close to $1$, the estimated moment converges towards $0$. Therefore, we
+perform bias correction $c$ \autocite{kingma2014adam}:
+\begin{flalign*}
+V_{\delta{w}}^{c} = \frac{V_{\delta{w}}}{1-\beta_{1}^{t}} \\
+V_{\delta{b}}^{c} = \frac{V_{\delta{b}}}{1-\beta_{1}^{t}} \\
+S_{\delta{w}}^{c} = \frac{S_{\delta{w}}}{1-\beta_{1}^{t}} \\
+S_{\delta{b}}^{c} = \frac{S_{\delta{b}}}{1-\beta_{1}^{t}} 
+\end{flalign*}
+
+With these adjustments, we can calculate the new weights and biases:
+
+\begin{flalign*}
+w &:= w - \alpha \cdot\frac{V_{\delta{w}}^{c}}{\sqrt{S_{\delta{w}}^{c}} + \varepsilon} \\
+b &:= b - \alpha \cdot\frac{V_{\delta{b}}^{c}}{\sqrt{S_{\delta{b}}^{c}} + \varepsilon}
+\end{flalign*}
+
+\subsection{Data}
+\label{data}
+We defined many criteria that are important for the performance of a neural network, e.g., the number of layers or the suitable learning algorithm. However, another necessary task is the preparation and appropriate usage of data. Good quality data can outperform a great network architecture. Therefore, we show how to receive them properly.
+
+\paragraph{Origin of Data}
+The goal is to get representative data without bias. That could be a huge obstacle for small projects which need more resources to buy the data. Nevertheless, there are several other ways to acquire qualitative data, e.g., crawling the internet or open-source databases. However, that could be a long process of structuring data and is very time intensive.
+
+\paragraph{Pre-Processing}
+The received data often contains more information than we need. Therefore, we must pick the relevant attributes and check if they are in the correct format. For example, news articles should be in the correct language, not contain long spaces, and special characters like \enquote{\textbackslash n} for new lines should be removed. This pre-processing differs for every form of an attribute. Another example of attributes representing dates is that the format should be uniform because working with different formats can cause many problems.
+
+
+\section{Natural Language Processing}
+\label{NLP}
+% motivation
+\ac{NLP} is understood as the processing of languages like words, sentences, or documents. The goal is to represent the language true to detail in the computer system. With this representation, tasks like auto-completion, translation, or speech recognition could be achieved \autocite{10.1136/amiajnl-2011-000464}.
+\subsection{Tokenization}
+\label{token}
+Before the words are given meaning, we need to pre-process the data, which can be split up into the following steps \autocite{webster1992tokenization}.
+\begin{itemize}
+    \item Normalization: With normalizing, the document's words are made lowercase and special characters are removed.
+    \item Tokenization: Every word or sentence is split up and is represented as a token. \\
+    E.g. \enquote{Hello world.} becomes \enquote{Hello}, \enquote{world} and \enquote{.}.
+    \item Remove stop words: Words that are most commonly used in a language are removed because they do not add much meaning. \\
+    E.g. \enquote{the}, \enquote{a} or \enquote{will}.
+    \item Stemming: Words with the same root get bundled. \\
+    E.g., \enquote{branched} and \enquote{branching} become \enquote{branch}.
+    \item Lemmatization: Words with the same inflected word group get bundled. \\
+    E.g. \enquote{it}, \enquote{was} and \enquote{were} becomes \enquote{be}.
+\end{itemize}
+
+
+\subsection{Embedding}
+With a tokenized document, our next step is the most important when working with language. We embed the words into a vector space to handle them numerically. Thus, every vector can be compared to another vector using mathematical operations giving the words meaning. E.g. the words are classified by their different meaning \autocite{10.1136/amiajnl-2011-000464}.
+
+\subsubsection{Bag of Words}
+
+The first approach to embedding words is to give every word a unique id and then count all words with the same id (see table \ref{Chapt2:bow}). As result, we have a first numerical representation of the document. The problem is that every word has the same importance, and words with the same meaning are handled differently.
+\input{tex/figures/chapter2/bow}
+
+
+% motivation, text to vectors
+\subsubsection{TF-IDF}
+One approach to solve the previous problem is \ac{TF-IDF}. This model is an empirical solution to embed documents in vector space while calculating the frequency of words as follows: \\
+Term frequency $tf$ for word $w$ in document $d$. \\
+$count_{w}^{d}$ = count of $w$ in $d$ \\
+$number_{d}$ = number of words in $d$
+\begin{flalign*}
+tf = \frac{count_{w}^{d}}{number_{d}}
+\end{flalign*}
+And inverse document frequency $idf$ for \\
+$number_{d}$ = total number of documents $d$ \\
+$number_{d}^{w}$ = number of documents $d$ containing $w$
+\begin{flalign*}
+idf &= \log{\frac{number_{d}}{number_{d}^{w}}} \\
+tfidf &= tf \cdot idf
+\end{flalign*}
+With these frequencies, the equivalent matrix could be built up as before (see table \ref{Chapt2:tfidf}). These vector representations for every document can then be tested for similarity with methods from chapter \ref{similarity}.
+
+\input{tex/figures/chapter2/tfidf}
+% without NN
+% empirical
+% bag of words
+% frequency checks
+\subsubsection{Doc2Vec}
+\label{d2v}
+Before vectoring documents, we have to understand Word2Vec. Word2vec uses \ac{CBOW} or Skip-gram to place words into vector space. Therefore, both methods work with three layers of a \ac{ANN}. 
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=14cm]{cbow.png}
+  \caption{The two models for vectoring words with Word2Vec. \ac{CBOW} has the context given and predicts the word between, and the Skip-gram predicts, in contrast, the context from one word given. After training, the weight matrices represent the word representation. Image source: \autocite{mikolov2013efficient}}
+  \label{Chap2:word2vec}
+\end{figure}
+
+A qualitative vector representation of a word is defined by embedding it without losing meaning. Because its meaning is defined through its context, the \ac{CBOW} gets the surrounding words as input and has to predict the central word (see figure \ref{Chap2:word2vec}). Because the central target word is given, we can train the network with every word in a document. After training, we receive the word vectors when looking at the generated weight matrix. This matrix between the projection and the input layer is shared between all word positions \autocite{mikolov2013efficient}. 
+
+The other possibility is to use Skip-gram. This method works the other way around than \ac{CBOW}. Therefore, it has the central word and has to predict the context as shown in figure \ref{Chap2:word2vec}.
+
+Doc2Vec is based on Word2Vec. For representing a document in vector space, the architecture is similar to \ac{CBOW}. Thus, the network receives the vector representations from Word2Vec $W$ and the additional unique identifier for the document, the paragraph id vector $D$. For example, while predicting the following word of the sentence, the adjusted weights represent the document vector \autocite{le2014distributed}.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=10cm]{doc2vec.png}
+  \caption{Doc2Vec architecture consists of three layers. The paragraph id vector $D$ and the word vectors $W$ are fed into the network while predicting the following word. After training, the weights can be interpreted as the document vector. Image source: \autocite{le2014distributed}.}
+  \label{Chap2:doc2vec}
+\end{figure}
+
+\subsubsection{Transformer}
+
+The state-of-the-art architecture to represent words in vector space in the context of their meaning is called a transformer. In contrast to \ac{RNN}, the transformer works feed-forward. Its structure could be separated into the encoder and the decoder \ref{Chap2:transformer}. While the encoder is responsible for the embedding, the decoder post-processes the embedding, such as generating translations. Because our goal is the first mentioned part, we will only focus on the encoder.
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=10cm]{transformer.png}
+  \caption{Transformer architecture with the encoder on the left and the decoder highlighted grey on the right side. With a focus on the encoder, the input sentence is fed in as embedding. The second step is to add positional encoding for every word. The Multi-Head Attention layer combines these vectors with a context. After post-processing the vectors with a feed-forward network, the final embedding could be obtained. Image source: \autocite{vaswani2017attention}.}
+  \label{Chap2:transformer}
+\end{figure}
+
+The first step is to embed the input sentence with a pre-trained dictionary. The original paper uses \enquote{WordPiece} as pre-trained embedding \autocite{vaswani2017attention}. This embedding is called static because the words do not refer to their context. E.g., assuming the word \enquote{bank} is used, only the context reveals its relation to a park bank or a financial institute. We will transform the static embedding into contextual embedding with the following steps. Therefore, we first add positional encoding to keep the order of the sequence while processing the words simultaneously. The original paper \autocite{vaswani2017attention} uses sine and cosine function \eqref{positional}.
+
+\begin{flalign}
+\label{positional}
+PE_{(pos,2i)} = \sin{(\frac{pos}{10000^{2i/d_{model}}})} \end{flalign}
+\begin{flalign*}
+PE_{(pos,2i+1)} = \cos{(\frac{pos}{10000^{2i/d_{model}}})}
+\end{flalign*}
+
+This encoding will now be processed by a \enquote{Multi-Head Attention} layer, which represents the unique feature by adding a contextual representation. In this context, attention describes the relationship between the words in a sentence. If two words highly influences each other, the attention value at this position will be high. Focusing on figure \ref{Chap2:attention}, the attention $f$ can be calculated using \ref{dotAttention} with $V$,$K$, and $Q$ as abstract vectors of different components of a word and the dimension $d_{k}$, where:
+\begin{itemize}
+    \item $Q$: Query vector which represents the current word.
+    \item $V$: Value vector represents the contextual information of a word.
+    \item $K$: Key vector to uniquely represent the value vector. 
+    \item $d_{k}$: Dimension of the current word.
+\end{itemize}
+\begin{flalign}
+\label{dotAttention}
+f(Q,K,V) = \sigma{(\frac{QK^{T}}{\sqrt{d_{k}}})}V
+\end{flalign}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=6cm]{attention.png}
+  \caption{Calculation of the Attention vector for every word component $V$, $K$, $Q$. After concatenating the dot-product \eqref{dotAttention} for every word in the sentence, the \enquote{Multi-Head Attention} vector can be obtained. Image source: \autocite{vaswani2017attention}.}
+  \label{Chap2:attention}
+\end{figure}
+
+After the context is encoded, the fully-connected feed-forward network post-processes one word at a time. The transformer uses multiple networks to keep to process parallel. The Add \& Norm layer normalizes the attention vector that the subsequent layer can process them more easily.
+
+Because of the enormous potential when processing words simultaneously, transformers are highly efficient, and the architecture does not need to focus on time steps that speed up backpropagation. While \acp{RNN} have enormous problems with referring to words multiple time-steps in history or the future, the attention of transformers ensures to keep all word relations.
+
+The architecture we will focus on is called \ac{BERT} \autocite{bert} which is the state-of-the-art pre-trained transformer. \ac{BERT} uses the transformer encoder to achieve different tasks. The base \ac{BERT} consists of 12 encoders with 110 million parameters, whereas the large one uses 24 encoders with 340 million parameters. The usage is split up into pre-training and fine-tuning. The goal of pre-training is the understanding of language. Therefore, we train the transformer network with two methods \ac{MLM} and \ac{NSP} simultaneously. \ac{MLM} randomly masks words in a sentence and lets the network predict them \autocite{bert}. For example:  \\
+The weather is really [MASK1] because it stopped [MASK2]. \\
+=> [MASK1] = beautiful, [MASK2] = raining \\
+\ac{NSP} has two sentences given and has to determine if the second sentence follows the first. With this binary classifier and \ac{MLM}, the network gets a solid understanding of language. Figure \ref{Chap2:bert} shows how the methods are applied to \ac{BERT}. Thus, we feed in two sentences $A$ and $B$. Each sentence consists of the tokens $Tok_{1}...Tok_{N}$.
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=14cm]{bert1.png}
+  \caption{Original architecture of \ac{BERT}. The pre-training (left) uses \ac{MLM} and \ac{NSP} for embedding two sentences. Thus, the network consists of a minimum of 12 transformer encoders. The fine-tuning process on the right side uses the embedding to achieve an arbitrary task like question answering by modifying the input and output layer. Image source: \autocite{bert}.}
+  \label{Chap2:bert}
+\end{figure}
+\begin{enumerate}
+    \item A pre-trained embedding: In the original paper, the \enquote{WordPiece} model is used \autocite{bert}.
+    \item A segment embedding: Does the token belong to sentence $A$ or $B$?
+    \item A position embedding: Keeps the order of the words.
+\end{enumerate}
+To process these tokens, we have to embed them as shown in figure \ref{Chap2:bert_emb}. The goal vector consists of three components. With this embedding $E_{1}...E_{N}$ we can predict the label $C$ with \ac{NSP} and the masked words $T_{1}...T_{N}$ with \ac{MLM} (see figure \ref{Chap2:bert}).
+After training, we can fine-tune \ac{BERT} to solve a specific task like question answering \ref{Chap2:bert}. Therefore, the input and output layers must be modified. Calculating the semantic similarity of sentences could be achieved with the following model \ac{SBERT}.
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=12cm]{bert_emb.png}
+  \caption{The static embedding for \ac{BERT} consists of three components. The token embedding, aka pre-trained embedding with, e.g., \enquote{WordPiece}. The segment embedding keeps the belonging to sentence $A$ or $B$. The position embedding keeps the order of the words. Image source: \autocite{bert}.}
+  \label{Chap2:bert_emb}
+\end{figure}
+\ac{SBERT} is called a Siamese or bi network because it uses two \acp{BERT} for efficiently solving sentence-pair regression tasks like semantic similarity \autocite{sbert}. The weights of the \acp{BERT} are tied together and thus equal. Figure \ref{Chap2:sbert} shows the simultaneous processing of two sentences $A$ and $B$. Because \ac{BERT} consists of a minimum of 12 encoders, we obtain 12 different word vectors. The pooling layer reduces them to only one fixed-sized vector with different methods like max-pooling or averaging. The output vectors $u$ and $v$ can be used to calculate semantic similarity with, e.g., cosine.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=6cm]{sbert.png}
+  \caption{The Siamese network processes two sentences simultaneously with two \acp{BERT} based on the same weights. After reducing the minimum of 12 encoder vectors into one fixed-sized vector $u$ and $v$ with pooling, the semantic similarity can be calculated. Image source: \autocite{sbert}.}
+  \label{Chap2:sbert}
+\end{figure}
+
+
+\subsection{Equality of Documents}
+\label{similarity}
+With word embedding, we can compare the meaning of words numerically. A typical example is shown in figure \ref{Chap2:queen} where:
+
+\begin{flalign*}
+King = Queen - Women + Man
+\end{flalign*}
+\input{tex/figures/chapter2/queen}
+
+
+Because the documents are also represented as vectors, we can compare these with simple mathematical methods like euclidean distance or cosine similarity.
+
+\paragraph{Euclidean Distance}
+
+Assuming we have $n$ dimensional document embeddings $A_{n}$ and $B_{n}$, the euclidean distance, i.e., the similarity $d$ can be calculated as shown in formula \ref{euclidean} \autocite{danielsson1980euclidean}.
+
+\begin{flalign}
+\label{euclidean}
+d(A, B) = \sqrt{(A_{1}-B_{1})^{2}+(A_{2}-B_{2})^{2}+...+(A_{n}-B_{n})^{2}}
+\end{flalign}
+
+\paragraph{Cosine Distance}
+
+The cosine similarity calculates the angle between two document vectors (see formula \ref{cosine}): the smaller the angle, the more similar the documents \autocite{rahutomo2012semantic}.
+
+\begin{flalign}
+\label{cosine}
+d(A,B)=\frac{A \cdot B}{||A|| \times ||B||}
+\end{flalign}
+\paragraph{Combinations}
+Calculating the similarities can be resource intensive because all documents have to be compared to each other. The comparison is unordered and without repetition. This results in the following combinations with $n$ documents and a comparison of $r$ documents at the same time:
+\begin{flalign*}
+    C(n,r) = \binom{n}{r} = \frac{n!}{(r!(n-r)!)}
+\end{flalign*}
+For example, with 500 documents and two documents comparing simultaneously, we have 124.750 comparisons. These can be the bottleneck for a growing number of documents.
+\section{Evaluation Methods}
+We use specific visualization and scientific methods to evaluate the embedding methods, which need to be explained further.
+\subsection{Confusion Matrix}
+\label{confusion-matrix}
+The Confusion Matrix is a popular method to visualize and analyze the performance of an algorithm in the context of labeled data. After feeding the data into the algorithm, we receive the information to fill the confusion matrix shown in \ref{chapter2:confusion} with true positive $TP$, false positive $FP$, true negative $TN$, and false negative $FN$.
+
+\begin{table}
+    \caption{Confusion matrix with the true values in contrast to the predicted values.}
+    \centering
+\begin{tabular}{|c|c|c|c|}
+    \cline{3-4}
+    \multicolumn{2}{c|}{}&\multicolumn{2}{c|}{True value} \\
+    \cline{3-4}
+    \multicolumn{2}{c|}{}&Positive & Negative\\
+    \hline
+    \multirow{2}{*}{Predicted value} & Positive &$TP$ & $FP$\\
+    \cline{2-4}
+    &   Negative &$FN$ & $TN$\\
+    \hline
+\end{tabular}
+    \label{chapter2:confusion}
+\end{table}
+
+We can calculate the following performance metrics with the entries inside the confusion matrix.
+The accuracy $a$ stands for the performance of the true predicting of values:
+\begin{flalign*}
+a = \frac{TP + TN}{TP+TN+FP+FN}
+\end{flalign*}
+With a high recall $r$ the amount of $FN$ are reduced:
+\begin{flalign*}
+r = \frac{TP}{TP+FN}
+\end{flalign*}
+With a high precision $p$ the amount of $FP$ are reduced:
+\begin{flalign*}
+p = \frac{TP}{TP+FP}
+\end{flalign*}
+\subsection{Heatmap}
+A heatmap helps to visualize a matrix. Therefore, the matrix is filled with colors in the context of its value. Figure \ref{Chap4:example_hm} shows an example matrix, where documents are compared in context of their similarity with zero for low and one for high similarity. When working with multidimensional matrices the heatmap is a common tools to visualize patterns like conspicuous arrangements of colors.
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=8cm]{example_hm.eps}
+  \caption{Heatmap of an example matrix, where documents are compared in context of their similarity with zero for low and one for high similarity.}
+  \label{Chap4:example_hm}
+\end{figure}
+\subsection{Weighted G-Mean}
+\label{chapt-g-mean}
+The \ac{G-Mean} $\overline{x}$ indicates a central tendency of $n$ numbers by using their product. This tendency is helpful when we want to calculate the relation between multiple values and can be calculated as $\overline{x}=(\prod\limits_{i=1}^n a_{i})^{\frac{1}{n}} = \sqrt[n]{a_{1}a_{2}...a_{n}}$ \autocite{gmean}.
+
+The weighted \ac{G-Mean} represents the relation between numbers where every value gets a specific weight. Thus, we assign each value a priority as shown in the following:
+\begin{flalign*}
+     \overline{x}_w=(\prod\limits_{i=1}^n a_{i}^{w_i})^{1/\sum_{i=1}^{n}w_i}
+\end{flalign*}

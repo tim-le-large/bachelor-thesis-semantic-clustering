@@ -1,0 +1,26 @@
+{
+    "Euclidean": {
+        "TP": 163,
+        "FN": 287,
+        "TN": 391,
+        "FP": 59,
+        "Accuracy": 0.6156,
+        "Precision": 0.7342,
+        "Recall": 0.3622,
+        "gmean": 0.6374,
+        "Threshold": 0.33,
+        "Duration": 37.6014
+    },
+    "Cosine": {
+        "TP": 163,
+        "FN": 287,
+        "TN": 390,
+        "FP": 60,
+        "Accuracy": 0.6144,
+        "Precision": 0.7309,
+        "Recall": 0.3622,
+        "gmean": 0.6351,
+        "Threshold": 0.29,
+        "Duration": 37.6009
+    }
+}

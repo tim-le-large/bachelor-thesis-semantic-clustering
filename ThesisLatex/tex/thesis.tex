@@ -1,0 +1,106 @@
+
+% Sprache für das Dokument festlegen
+\newcommand{\hsmasprache}{en}     % de oder en für Deutsch oder Englisch
+
+% Abgabeform festlegen
+% Bei einer digitalen Abgabe, wird das Dokument einseitig erzeugt und der Titel wird
+% zentriert.
+\newcommand{\hsmaabgabe}{digital} % Wie erfolgt die Abgabe: "papier" oder "digital"?
+
+% Preambel mit Einstellungen importieren
+\input{orga/preambel}
+
+% Dokumenteninfos importieren
+\input{orga/docinfo}
+
+\usepackage[type={CC},modifier={\hsmacc},version={4.0}]{doclicense}
+% Richtige Titel für das Quellcodeverzeichnis
+\renewcommand\lstlistingname{\hsmalistingcaption}
+\renewcommand\lstlistlistingname{\hsmalistings}
+
+% Literatur-Datenbank
+\addbibresource{orga/literatur.bib}   % BibLaTeX-Datei mit Literaturquellen einbinden
+
+% Anfang des Dokuments
+\begin{document}
+\frontmatter
+
+% Römische Ziffern für die "Front-Matter"
+\setcounter{page}{0}
+\changefont{ptm}{m}{n}  % Times New Roman für den Fließtext
+\renewcommand{\rmdefault}{ptm}
+
+% Titelblatt
+\input{orga/titelblatt}
+% show subsubsection 
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+% Inhaltsverzeichnis erzeugen
+\cleardoublepage
+\pdfbookmark{\contentsname}{Contents}
+\tableofcontents
+
+% Korrigiert Nummerierung bei mehrseitigem Inhaltsverzeichnis
+\cleardoublepage
+\newcounter{frontmatterpage}
+\setcounter{frontmatterpage}{\value{page}}
+
+% Arabische Zahlen für den Hauptteil
+\mainmatter
+
+% Den Hauptteil mit vergrößertem Zeilenabstand setzen
+\onehalfspacing
+
+% ------------------------------------------------------------------
+% Hauptteil der Arbeit
+\input{chapter/1.introduction} % Externe Datei einbinden
+\input{chapter/2.theoretical_framework}
+\input{chapter/3.related_work}
+\input{chapter/4.implementation}	
+\input{chapter/5.evaluation}	
+\input{chapter/6.news_monitoring}	
+\input{chapter/7.discussion}	
+\input{chapter/8.conclusion}	
+% ------------------------------------------------------------------
+
+\label{lastpage}
+
+% Neue Seite
+\cleardoublepage
+
+% Backmatter mit normalem Zeilenabstand setzen
+\singlespacing
+
+% Römische Ziffern für die "Back-Matter", fortlaufend mit "Front-Matter"
+\pagenumbering{roman}
+\setcounter{page}{\value{frontmatterpage}}
+
+% Abkürzungsverzeichnis
+\addchap{\hsmaabbreviations}
+\input{tex/orga/abbrevation}
+
+% Tabellenverzeichnis erzeugen
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\hsmalistoftables}
+\listoftables
+
+% Abbildungsverzeichnis erzeugen
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\hsmalistoffigures}
+\listoffigures
+
+% Literaturverzeichnis erzeugen
+\begingroup
+\cleardoublepage
+\begin{flushleft}
+\let\clearpage\relax % Fix für leere Seiten (issue #25)
+\printbibliography
+\end{flushleft}
+\endgroup
+
+
+
+
+\end{document}

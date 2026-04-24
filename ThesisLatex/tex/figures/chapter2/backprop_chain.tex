@@ -1,0 +1,19 @@
+
+\begin{figure}[ht]
+  \centering
+    \begin{tikzpicture}
+      \node {$C_{0}$} [grow'=up]
+        child {node {$y$}}
+        child {node {$a_{(L)}$}
+          child {node {$z_{(L)}$}
+          child {node {$w_{(L)}$}}
+          child {node {$a_{(L-1)}$}
+          child {node {...}}
+          }
+          child {node {$b_{(L)}$}}
+          }
+        };
+    \end{tikzpicture}
+  \caption{Concatenation of the calculation of the cost function with help of the weighted sum, the transfer function and the mean squared error for the last layer from the top to bottom.}
+  \label{Chap2:BackpropChain}
+\end{figure}

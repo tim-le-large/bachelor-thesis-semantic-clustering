@@ -1,0 +1,21 @@
+\chapter{Discussion}
+\label{discuss}
+
+%Zusammenfassung der Ergebnisse
+To classify the results of the chapters \ref{implementation}, \ref{evalutation}, and \ref{news_monitoring}, we will focus again on the goal of the research which was to cluster news articles concerning human rights violations in the context of their semantic equality. In other words, given news articles should be separated into their real-time events. With these clusters, \textit{osapiens} can get real-time information about human rights violations and assign them to a company's supply chain. If the company has a contract with \textit{osapiens}, they can access this information and prevent penalties of the \enquote{Supply Chain Act}. 
+
+We should prefer precision over recall in the context of clustering. Therefore, news article should be better not clustered than wrong bundled because wrong bundled articles can cause missing information and thus a penalty for the company.
+
+%Interpretation der Ergebnisse
+Overall the evaluation of the algorithms is more than satisfying. With \ac{TF-IDF} and \ac{SBERT}, we get not one but two approaches to solve the task. The former focuses on minimizing resources, and the latter on higher performance, especially in problematic separations. These models can then be applied to the \textit{osapiens} database and integrated for the embedding and similarity checks for incoming sources as shown in \ref{news_monitoring}.  
+
+%Beschränkungen der Forschung
+But the research also has some limitations. Firstly, it is surprising that \ac{SBERT} does not outperforms any other embedding methods. After more profound analysis, we could show that the use case for \ac{SBERT} is to compare shorter documents. While a typical value for \ac{BERT} is 512 word pieces, which correspond to about 300-400 words for English, \ac{SBERT} is limited to a default of 128 word pieces. This value can be increased compared to the used model up to 384 word pieces. In contrast, \ac{TF-IDF} uses the whole document as embedding and, thus, achieves an advantage which maybe explains the slight difference between the performance values of \ac{TF-IDF} and \ac{SBERT} \autocite{sbert}. To overcome this obstacle, maybe \ac{SBERT} is not the right choice, and other transformer architectures could make a difference.
+
+The second discovery is the poor performance of the Doc2Vec model. One reason could be the need for more resources to train the network correctly. In this thesis, the D2V was trained with an embedding vector of size 100 for every document and a maximum of 200 epochs. In contrast, the \ac{SBERT} model uses 768-dimensional vectors. So one option is to increase epochs and dimensions, which will result in 
+massive consumption of resources. In this research, we made all calculations on a single laptop, but maybe the solution is to outsource the D2V training to a cloud computing platform or other alternatives. 
+
+The last limitation is the exponentially increasing similarity checks for linear increasing amount of news articles. This limit can be fatal when the osapiens database grows and receives thousands of articles daily. Further research could use \enquote{Faiss} or other alternatives to obtain a linear increase of similarity checks while not losing much performance. Another way to reduce the number of comparisons is to reduce the primary number of articles by looking only at a smaller period of time. While this research focuses on one month, the common solution would be to cluster articles daily. Currently, the articles are compared from all over the world. With additional research like \enquote{Entity Recognition}, every document can be filtered by its entities. Every document can be linked to a country or directly to an affected company. This will reduce the number of articles to compare to enormously.
+
+
+

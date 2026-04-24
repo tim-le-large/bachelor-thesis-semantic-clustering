@@ -1,0 +1,53 @@
+\begin{figure}
+  \centering
+          \begin{tikzpicture}[
+dot/.style = {circle, fill, inner sep=2pt,
+              node contents={}},
+ell/.style = {ellipse, draw=gray, rotate=-5,
+              minimum width=2*#1, minimum height=#1,
+              node contents={}},
+every edge/.style = {draw, -{Triangle[angle=60:1pt 3]},black,ultra thick},
+every edge quotes/.style = {font=\scriptsize, inner sep=1pt, auto, sloped}
+                        ]
+\node (d) [dot];
+\foreach \i [count=\c from 1] in {8, 16, 24, 32}
+\node (n\c) [ell=\i mm, line width=\c/2 pt];
+%
+\draw
+
+    (-2.2,1.3) edge  (-1.4,0.8)
+    (-1.4,0.8) edge   (-0.7,0.4)
+
+    (-0.7,0.4) edge   (d);
+    
+
+
+
+    \end{tikzpicture}
+              \begin{tikzpicture}[
+dot/.style = {circle, fill, inner sep=2pt,
+              node contents={}},
+ell/.style = {ellipse, draw=gray, rotate=-5,
+              minimum width=2*#1, minimum height=#1,
+              node contents={}},
+every edge/.style = {draw, -{Triangle[angle=60:1pt 3]},black,ultra thick},
+every edge quotes/.style = {font=\scriptsize, inner sep=1pt, auto, sloped}
+                        ]
+\node (d) [dot];
+\foreach \i [count=\c from 1] in {8, 16, 24, 32}
+    \node (n\c) [ell=\i mm, line width=\c/2 pt];
+%
+\path (-0.4,-0.2) edge (0,0) {};
+\path (-0.9,0.1) edge (-0.4,-0.2) {};
+\path (-1.2,0.5) edge (-0.9,0.1){};
+\path (-1.8,0.3) edge (-1.2,0.5) {};
+\path (-2.1,0.8) edge (-1.8,0.3) {};
+\path (n4.north west) edge (-2.1,0.8) {};
+
+
+    \end{tikzpicture}
+        \caption{Visualisation of gradient descent in the bird's eye view of the contour lines of a parabola with all training examples at a time (left) and with a subset of examples (right). The left side is much more efficient in finding its way downhill. The right side is more efficient in its calculating time.}
+  \label{Chap2:batches}
+
+\end{figure}%
+

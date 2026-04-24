@@ -1,0 +1,28 @@
+\chapter{Introduction}
+Even in 2023, the huge selection of products in the western world is often based on terrible working conditions regarding the suppliers of the products. Countries like Germany support these human rights violations by obtaining products from such companies. Until now, it has been difficult to track these violations because companies located in Germany have no interest in making their supply chain transparent.
+
+In order to prevent the latter, German politics passed a law called \\ \ac{LkSG}\autocite{lksg}. This law forces companies to monitor their supply chain to prevent human rights violations. From 2023, companies with more than 3000 employees are responsible for work discrimination in their supply chain. The penalty for disregarding the \ac{LkSG} is a fine up to 800 thousand euros, or for companies with a turnover above 400 million euros, the penalty is determined to 2\% of their global revenue \autocite{lksg}. The types of human rights violations are separated into the following:
+\begin{itemize}
+    \item Child Labor - children working
+    \item Worst forms of Child Labor - children forced to sexual work; children selling drugs; children trafficking
+    \item Forced Labor - punish labor; human trafficking; debt bondage
+    \item Slavery - oppression in the workplace, sexual exploitation; humiliation
+    \item Occupational Safety - exposure to chemical, biological hazard; insufficient training; badly maintained machines; no sanitary facilities
+    \item Disregard for freedom of association - no trade unions; no wage negotiation; No strike allowed
+    \item Unequal treatment in employment - margination due to gender, homosexuality, political orientation, and religion
+    \item Inadequate wage - Pay less than minimum wage
+    \item Harmful soil, water, and air pollution
+    \item Forced eviction - the robbery of land; robbery of properties
+    \item Mercury ban 
+    \item Ban on persistent organic pollutants
+    \item Ban on the export of hazardous waste
+\end{itemize}
+
+
+In order to follow the \ac{LkSG}, companies are forced to get more information about their supply chain. \textit{osapiens} as a company works on a solution to support companies achieving the goal of a transparent supply chain. Therefore, they offer statistical analysis of affected countries, specific surveys to get informed about suppliers, and, last but not least, news monitoring.
+
+In this research, we will focus on the last task. News articles are the a great way to receive real-time information about human rights violations as a company. Because manual querying of thousands of articles per day is more than circumstantial, \textit{osapiens} use \ac{NLP}. 
+
+\ac{NLP} is a specific area of research where neural networks are used for processing language. In detail, the algorithm needs to understand the semantic content of an article to label them. Thus, every article gets a label if it deals with human rights violations and which type of violation. With this information, violations can be identified in real time and can be assigned to a company. Furthermore, if the company is a partner of \textit{osapiens}, they will get informed about it and can act appropriately. 
+
+A problem with news monitoring is that it is possible to get multiple articles referring to one real-time event. For example, when company X uses children in its factory and this becomes public, multiple newspapers will talk about it over a scattered period. To capture and bundle all the articles into a real-time event, \ac{NLP} is used. The task contains the clustering of semantically equal articles. Articles are semantically equivalent when they describe the same real-time event, i.e., the violation of human rights at a specific time in a particular geographical area with specific affected companies. This task refers to a specific area of research where multiple successful methods are located. Hereafter, we will focus on three of them to achieve the mission of clustering news articles in the context of their semantic equality.

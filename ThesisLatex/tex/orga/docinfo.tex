@@ -1,0 +1,46 @@
+% -------------------------------------------------------
+% Daten für die Arbeit
+% Wenn hier alles korrekt eingetragen wurde, wird das Titelblatt
+% automatisch generiert. D.h. die Datei titelblatt.tex muss nicht mehr
+% angepasst werden.
+
+% Titel der Arbeit auf Deutsch
+\newcommand{\hsmatitelde}{Clustering von Nachrichtenartikeln, die Menschenrechtsverletzungen betreffen, im Kontext ihrer semantischen Gleichheit unter Verwendung von NLP }
+
+% Titel der Arbeit auf Englisch
+\newcommand{\hsmatitelen}{Clustering News Articles Concerning Human Rights Violations in the Context of Their Semantic Equality Using NLP }
+
+% Weitere Informationen zur Arbeit
+\newcommand{\hsmaort}{Mannheim}          % Ort
+\newcommand{\hsmaautorvname}{Tim}        % Vorname(n)
+\newcommand{\hsmaautornname}{Le Large} % Nachname(n)
+\newcommand{\hsmadatum}{02.02.2023}      % Datum der Abgabe
+\newcommand{\hsmajahr}{2023}             % Jahr der Abgabe
+\newcommand{\hsmafirma}{osapiens, Mannheim} % Firma bei der die Arbeit durchgeführt wurde
+\newcommand{\hsmabetreuer}{Prof. Dr. Jörn Fischer, Hochschule Mannheim} % Betreuer an der Hochschule
+\newcommand{\hsmazweitkorrektor}{Jörg Bernauer, \textit{osapiens}}   % Betreuer im Unternehmen oder Zweitkorrektor
+\newcommand{\hsmafakultaet}{I}    % I für Informatik oder E, S, B, D, M, N, W, V
+\newcommand{\hsmastudiengang}{IB} % IB IMB UIB CSB IM MTB (weitere siehe titleblatt.tex)
+
+% Zustimmung zur Veröffentlichung
+\setboolean{hsmapublizieren}{true}   % Einer Veröffentlichung wird zugestimmt
+\setboolean{hsmasperrvermerk}{false} % Die Arbeit hat keinen Sperrvermerk
+
+% "Creative Commons"-Lizenzen (https://creativecommons.org/)
+% wenn Zustimmung zur Veröffentlichung und kein Sperrvermerk 
+%\renewcommand{\hsmacc}{by}
+\renewcommand{\hsmacc}{by-sa}
+%\renewcommand{\hsmacc}{by-nc-sa}
+
+% -------------------------------------------------------
+% Abstract
+% Achtung: Wenn Sie im Abstrakt Anführungszeichen verwenden wollen, dann benutzen Sie
+%          nicht "` und "', sondern \enquote{}. "` und "' werden nicht richtig
+%          erkannt.
+
+% Kurze (maximal halbseitige) Beschreibung, worum es in der Arbeit geht auf Englisch
+\newcommand{\hsmaabstracten}{With the \enquote{Lieferkettensorgfaltspflichtengesetz} coming into effect in January 2023, companies with more than 3000 employees must ensure that their supply chain is free from human rights violations. For the prevention of fines, news articles are monitored to detect violations in real-time. One aspect of this process is bundling articles referring to the same violation. To achieve this, articles must be embedded and compared in the context of their semantic equality using \acs{NLP}. This thesis focuses on three models to solve this task, namely \acs{TF-IDF}, Doc2Vec, and \acs{SBERT}. After implementation and evaluation, \acs{SBERT} achieves the best performance scores with an accuracy of 82.22\%. \acs{TF-IDF} also performs surprisingly well with an accuracy of 72.78\% while computing much faster. On the other hand, Doc2Vec loses the comparison in accuracy and computation time. Finally, \acs{TF-IDF} and \acs{SBERT} are applied to bundle the \textit{osapiens} dataset of articles concerning human rights violations.}
+% Kurze (maximal halbseitige) Beschreibung, worum es in der Arbeit geht auf Deutsch
+\newcommand{\hsmaabstractde}{Mit dem Inkrafttreten des Lieferkettensorgfaltspflichtengesetzes im Januar 2023 müssen Unternehmen mit mehr als 3000 Beschäftigten sicherstellen, dass ihre Lieferkette frei von Menschenrechtsverletzungen ist. Um Bußgelder zu vermeiden, werden Nachrichtenartikel überwacht, um Verstöße in Echtzeit zu erkennen. Ein Aspekt dieses Prozesses ist die Bündelung von Artikeln, die sich auf dieselbe Verletzung beziehen. Um dies zu erreichen, müssen die Artikel eingebettet und im Kontext ihrer semantischen Gleichheit mit Hilfe von \acs{NLP} verglichen werden. Diese Arbeit konzentriert sich auf drei Modelle zur Lösung dieser Aufgabe, nämlich \acs{TF-IDF}, Doc2Vec und \acs{SBERT}. Nach der Implementierung und Bewertung erreicht \acs{SBERT} mit einer Genauigkeit von 82,22\% die besten Leistungswerte. Auch \acs{TF-IDF} schneidet mit einer Genauigkeit von 72,78\% überraschend gut ab, ist aber deutlich schneller in der Berechnung. Andererseits verliert Doc2Vec den Vergleich in Bezug auf Genauigkeit und Berechnungszeit. Schließlich können \acs{TF-IDF} und \acs{SBERT} zur Bündelung des \textit{osapiens}-Datensatzes von Artikeln über Menschenrechtsverletzungen eingesetzt werden.}
+
+

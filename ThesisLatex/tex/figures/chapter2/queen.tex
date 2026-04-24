@@ -1,0 +1,30 @@
+\begin{figure}
+  \centering
+
+   \begin{tikzpicture}
+        \begin{axis}[
+            xmin=0, xmax=3.5,
+            ymin=0, ymax=4.5,
+            axis lines=center,
+            axis on top=true,
+            domain=-2.5:2.5,
+            ylabel=$y$,
+            xlabel=$x$
+            ]
+            \draw [->] (0,0) -- (1,4);
+            \node at (1.2,4.2) {Queen};
+            \draw [->] (0,0) -- (1,2);
+            \node at (1.2,2.2) {Woman};
+            \draw [->] (0,0) -- (3,2.828);
+            \node at (3.2,3.1) {King};
+            \draw [->] (0,0) -- (3,0.828);
+            \node at (3.2,1.1) {Man};
+            \addplot [mark=none,draw=black,ultra thick] {x +5};
+            
+
+        \end{axis}
+        \end{tikzpicture}
+        \caption{Visualisation of the embedding of four words into a two dimensional space.}
+  \label{Chap2:queen}
+
+\end{figure}%

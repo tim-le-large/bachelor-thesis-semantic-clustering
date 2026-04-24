@@ -1,0 +1,54 @@
+\begin{figure}[ht]
+  \centering
+    \def\layersep{3.5cm}
+    \begin{tikzpicture}[shorten >=1pt,->,draw=black!50, node distance=\layersep]
+        \tikzstyle{every pin edge}=[<-,shorten <=1pt]
+        \tikzstyle{neuron}=[circle,fill=black!50,,minimum size=17pt,inner sep=0pt]
+        \tikzstyle{input neuron}=[neuron];
+        \tikzstyle{output neuron}=[neuron];
+        \tikzstyle{annot} = [text width=6em, text centered]
+    
+        
+        % Draw the input layer nodes
+        \node[input neuron, pin=left:] (I-1) at (0,-2*1) {};
+        
+        \node[input neuron, pin=left:] (b1) at (0,-2*2) {};
+    	        % Draw the input layer nodes
+
+       
+    	% Annotate the layers
+        \node[annot,above of=I-1, node distance=1cm] (il) {$a_{(L-2)}$};
+        \node[annot,right of=il] (hl) {$a_{(L-1)}$};
+                % Draw the input layer nodes
+        \node[annot,right of=il, node distance=1.75cm] (w1) {};
+         \node[annot,right of=hl, node distance=1.75cm] (w2) {};
+         \node[annot,below of=w1, node distance=1.7cm, rotate=-30]  {$b_{(L-1)}$};
+         \node[annot,below of=w1, node distance=2.7cm, ]  {$w_{(L-1)}$};
+          \node[annot,below of=w2, node distance=1.7cm, rotate=-30]  {$b_{(L)}$};
+         \node[annot,below of=w2, node distance=2.7cm, ]  {$w_{(L)}$};
+                % Draw the input layer nodes
+        \node[input neuron, below of=hl, node distance=1cm] (b2) {};
+        
+        \node[input neuron, below of=hl, node distance=3cm] (H1) {};
+    	        % Draw the input layer nodes
+        \node[annot,right of=hl] (ol) {$a_{(L)}$};
+        \node[annot,right of=ol] (y) {target ($y$)};
+
+        
+        % Draw the output layer node
+        \node[output neuron, below of=ol, node distance=3cm] (O) {};
+         \node[output neuron, below of=y, node distance=3cm] (Y) {};
+    
+    
+    
+        % Connect every node in the hidden layer with the output layer
+        \path (I-1) edge (H1);
+        \path (H1) edge (O);
+        
+        \path (b1) edge (H1);
+        \path (b2) edge (O);
+    
+    \end{tikzpicture}
+  \caption{Simple generalized \ac{ANN} with three symbolic layers from left to right. This model is based on supervised learning which gives us a target value.}
+  \label{Chap2:BackpropNN}
+\end{figure}

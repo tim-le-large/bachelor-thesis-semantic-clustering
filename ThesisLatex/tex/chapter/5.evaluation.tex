@@ -1,0 +1,248 @@
+\chapter{Evaluation}
+\label{evalutation}
+After implementation, we need to evaluate the three embedding methods. The evaluation is not trivial because for this purpose we need labeled data, i.e., news articles that are bundled already. With such a dataset, we could create a confusion matrix (see \ref{confusion-matrix}) and calculate accuracy, precision, and recall. How the dataset is created and how well the methods perform are treated in the following.
+\section{Dataset A}
+As mentioned before, the essential task is to receive labeled data. For this we must label it manually, which is time expensive or get it from another source. For the latter, we have two options. The source can be open-source or commercial. Because it is hard to find open-source data, we use the service of \textit{Aylien}, which provides an \ac{API} where news articles can be collected. These articles are already clustered into real-time events. Every article can only appear in one cluster. With this interface, an evaluation dataset can be created. In order to achieve a representative dataset, we compose 50 random clusters with ten articles each and store them to an evaluation file. The calculated similarity with the embedding methods can then be evaluated with the target similarities. 
+\subsection{Setup}
+\label{setup}
+With this evaluation data, we can set up the test environment. The goal is to obtain a high similarity within the cluster and a low similarity between the clusters. With the evaluation data, we have 450 comparisons which should result in a bundling. On the other side, there are 124.300 comparisons which should have a low similarity. With these considerable differences in comparisons for each class, creating an expressive confusion matrix is hard. So the latter comparisons should be reduced to the same number as the first. Therefore, we randomly choose 450 out of the 124.300 comparisons.
+
+Another parameter is the threshold defining whether or not two articles are equal or not equal. The threshold is also the only parameter that influences the performance values. These values can be interpreted as follows:
+\begin{itemize}
+    \item Accuracy: The number of correct overall predictions is presented with high accuracy.
+    \item Precision: The false positives are reduced with a high precision value. In other words, we reduce the incorrect bundles.
+    \item Recall: The false negatives are reduced with a high recall value. In other words, we reduce the number of not bundled documents that should have been bundled.
+    \item G-Mean: The balance between false negatives and false positives.
+\end{itemize}
+These performance parameters influence each other. Therefore, we can choose one of them to maximize. In the context of news monitoring, including human rights violations, a high number of false positives would be fatal. In other words, when we have two articles that mention two different real-time human rights violations, but we bundle them by mistake, one of the violations has been ignored. Without this information, we could not react to the violation, which could result in severe punishment. Therefore, the precision value needs to be optimized.
+
+On the other side, we have to keep track of the recall. When only optimizing the precision, the threshold converge to one, because it is easier to prevent false bundles when we bundle nothing. However, then the accuracy should end up poorly. The weighted g-mean (\ref{chapt-g-mean}) value is used to keep a healthy balance between recall and precision but optimize the latter. Calculating the G-Mean for every recall-precision-pair results in a curve. For this curve, the maxima can be calculated, representing the application's optimal threshold.
+
+\subsection{TF-IDF}
+\label{eval_tfidf}
+We can measure the performance for at least two different parameters for every embedding method. For example, we could use euclidean distance or cosine similarity for calculating the vector distance (\ref{similarity}). For both methods, the threshold needs to be calculated with the weighted g-mean. To visualize these calculations, we can plot the precision, recall, and g-mean score in relation to the threshold (see figures \ref{Chap5:th_tf_eucl}, \ref{Chap5:th_tf_cosine}):
+
+\begin{figure}
+  \centering
+  \includegraphics[width=12cm]{th_tfidf_eucl.eps}
+  \caption{Visualisation of the performance values precision, recall, and g-mean for the method euclidean distance. The recall value decreases with shrinking $TP$ and $FN$ while the threshold increases. The precision score increases with enlarging $FP$ but after a threshold of 0.34 \% the precision decreases because of diminishing $TP$.}
+  \label{Chap5:th_tf_eucl}
+\end{figure}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=12cm]{th_tfidf_cosin.eps}
+  \caption{Visualisation of the performance values precision, recall, and g-mean for the method cosine similarity. The scores act equivalent to \ref{Chap5:th_tf_eucl} but the decrease of the performance values occurs after a higher threshold (0.48\%).}
+  \label{Chap5:th_tf_cosine}
+\end{figure}
+
+When calculating the best threshold $th$ for the context of news monitoring as explained in section \ref{setup}, we receive the following values for euclidean distance $ed$ and cosine similarity $cs$.
+\begin{flalign*}
+    th_{ed} &= 0.1 \\
+    th_{cs} &= 0.19
+\end{flalign*}
+
+The resulting confusion matrix for these values is shown for the $ed$ (table 5.1) and the $cs$ (table 5.2).
+The performance mease calculated with these values can be seen in table \ref{chapt5:eval_tfidf}.
+
+
+\begin{table}
+    \caption{Confusion matrix for the euclidean distance for \ac{TF-IDF}.}
+
+    \centering
+
+\begin{tabular}{|c|c|c|c|c|}
+    \cline{3-5}
+    \multicolumn{2}{c|}{} &\multicolumn{3}{c|}{True value} \\
+    \cline{3-5}
+    \multicolumn{2}{c|}{} &Positive & Negative& Sum\\
+    \hline
+    \multirow{3}{*}{Predicted value} & Positive & 449 & 25 & 474\\
+    \cline{2-5}
+    &   Negative & 1 & 425 & 426\\
+    \cline{2-5}
+    &Sum&450&450&900 \\
+    \hline
+\end{tabular}
+    \label{chapt5:tf_eucl}
+\end{table}
+
+
+\begin{table}
+    \caption{Confusion matrix for the cosine similarity for \ac{TF-IDF}.}
+
+    \centering
+
+\begin{tabular}{|c|c|c|c|c|}
+      \cline{3-5}
+    \multicolumn{2}{c|}{} &\multicolumn{3}{c|}{True value} \\
+    \cline{3-5}
+    \multicolumn{2}{c|}{} &Positive & Negative& Sum\\
+    \hline
+    \multirow{3}{*}{Predicted value} & Positive & 449 & 25 &474\\
+    \cline{2-5}
+    &   Negative &1 &  425&426\\
+    \cline{2-5}
+    &Sum&450&450&900 \\
+    \hline
+\end{tabular}
+    \label{chapt5:tf_cosine}
+\end{table}
+
+\begin{table}
+    \caption{Performance values for \ac{TF-IDF} in \%.}
+
+    \centering
+
+\begin{tabular}{|c|c|c|}
+    \hline
+     &Euclidean Distance& Cosine Similarity\\
+      \hline
+    Threshold&0.1&0.19\\
+      \hline
+    Accuracy&97.11&97.11\\
+     \hline
+    Precision&94.73&94.73\\
+     \hline
+    Recall&99.78&99.78\\
+     \hline
+    G-Mean&95.72&95.72\\
+     \hline
+    Duration in s&0.1211&0.1222\\
+     \hline
+
+\end{tabular}
+    \label{chapt5:eval_tfidf}
+\end{table}
+
+The duration of the algorithms using euclidean or cosine is almost similar. Also, the performance values are not significantly different. While only using simple frequency calculations, \ac{TF-IDF} has surprisingly good performance values. With all scores almost above 95\% and duration less than 0.13 seconds, the \ac{TF-IDF} seems suitable for application on articles while keeping the cost of resources low.
+
+\subsection{Doc2Vec}
+For Doc2Vec, the performance measures can be calculated similarly to section \ref{eval_tfidf} with the additional parameter \enquote{number of epochs} (see table \ref{chapt5:eval_docvec}).
+
+\begin{table}
+    \caption{Performance values in \% for Doc2Vec for selected number of epochs.}
+
+    \centering
+
+\begin{tabular}{|c|c|c|c|c|c|c|}
+    \hline
+     &\multicolumn{3}{c}{Euclidean Distance}& \multicolumn{3}{|c|}{Cosine Similarity} \\
+      \hline
+    Number of Epochs& 50&100&200& 50&100&200  \\
+    \hline
+    Threshold&0.32&0.32&0.31&0.3&0.32&0.28\\
+    \hline
+    Accuracy&78.11&77&78.89&77.56&77&80.78\\
+     \hline
+    Precision&84.47&87.85&89.39&85.43&87.85&88.15\\
+     \hline
+    Recall&68.89&62.67&65.56&66.44&62.67&71.11\\
+     \hline
+    G-Mean&81.09&82.11&84.02&81.24&82.11&84.44\\
+     \hline
+    Duration in s&14.86&36.05&74.17&14.86&36.05&74.17\\
+     \hline
+
+\end{tabular}
+    \label{chapt5:eval_docvec}
+\end{table}
+% Duration in s&14.8691&36.0553&74.1709&14.8671&36.0535&74.1721\\
+Even if the number of epochs gets to 200, the accuracy is beneath 80\%. With a computation time over 70 seconds for embedding and computing the similarities, the Doc2Vec model performs poorly. The slow execution can be traced back to the complex training phase of the neural network. If the network will outperform models like \ac{TF-IDF} with more training data or epochs has to be evaluated beyond the scope of this thesis. However, with the resulting duration, it will perform slowly.
+
+\subsection{SBERT}
+In order to evaluate the \ac{SBERT}, two different pre-trained models are used. \enquote{All-mpnet-base-v2} $A$ is the state-of-the-art model which is evaluated besides \enquote{all-Mini LM-L6-v2} $B$ which is smaller in size (see table \ref{chapt5:sbert_models}). Model $B$ is much faster than model $A$ because model $B$ is much smaller. On the other hand, model $A$ has a higher performance score when referring to the documentation \autocite{sbert-models}.
+\begin{table}
+    \caption{Comparison of two different pre-trained models for \ac{SBERT}. How the values are measured can be found in the paper \autocite{sbert-models}.}
+
+    \centering
+
+\begin{tabular}{|c|c|c|}
+  \hline
+    Model Name&All-mpnet-base-v2&All-MiniLM-L6-v2\\
+    \hline
+    Perf. Sentence-Embedding&69.57&68.06\\
+     \hline
+    Perf. Semantic Search&57.02&49.54\\
+     \hline
+     Avg. Performance &63.30&58.80\\
+     \hline
+     Speed&2800&14200\\
+     \hline
+     Size&420MB&80MB\\
+     \hline
+    
+\end{tabular}
+    \label{chapt5:sbert_models}
+\end{table}
+
+\begin{table}
+    \caption{Comparison of the performance values (in \%) for euclidean distance and cosine similarity and the models \enquote{All-mpnet-base-v2} $A$ and \enquote{All-MiniLM-L6-v2} $B$ while using \ac{SBERT}.}
+
+    \centering
+
+\begin{tabular}{|c|c|c|c|c|}
+    \hline
+     &\multicolumn{2}{c}{Euclidean Distance}& \multicolumn{2}{|c|}{Cosine Similarity} \\
+      \hline
+    Model & $A$&$B$&$A$&$B$\\
+     \hline
+    Threshold&0.33&0.28&0.46&0.35\\
+    \hline
+    Accuracy&94.22&94.78&94.11&94.78\\
+     \hline
+    Precision&93.26&93.33&93.25&93.33\\
+     \hline
+    Recall&95.33&96.44&95.11&96.44\\
+     \hline
+    G-Mean&93.67&93.94&93.62&93.94\\
+     \hline
+    Duration in s&9.7606&1.3204&9.7596&1.3238\\
+     \hline
+
+\end{tabular}
+    \label{chapt5:eval_sbert}
+\end{table}
+
+Like in the \ac{SBERT} documentation, the model $B$ is faster than model $A$. For our use case we chose model $B$ since it delivers a similar performance while saving resources.
+
+\subsection{Comparison}
+When evaluating the three models with the first dataset we came to the conclusion that: When comparing euclidean distance and cosine similarity, the performance and duration are pretty similar. So it does not matter which of the distance methods to choose.
+
+The overall performance of all models is high, but \ac{TF-IDF} and \ac{SBERT} outperform the Doc2Vec model. The slow execution of Doc2Vec is owed to the complex training process of the neural network of Doc2Vec, which can only be optimized with more training epochs, resulting in slow execution. On the other hand, the high overall performance is owed to the dataset, which consists of many semantically different clusters. This means that the separation into clusters is a trivial task and can also be done with simple tools like frequency calculation with \ac{TF-IDF}. The trivial separation shows that separation with \ac{TF-IDF} can be practical when working with different semantic clusters.
+
+\section{Dataset B}
+The next step is to fine-tune the dataset and pick clusters that are semantically more similar but do not talk about the same real-time event. With this setup, we will compare the embeddings in the context of their semantic understanding of articles again.
+\subsection{Set-Up}
+Instead of choosing random clusters, we chose clusters addressing a specific topic. With \textit{Aylien}, we can request 50 clusters referring to the arbitrary topic \enquote{United States Congress}. With all 50 clusters referring to the same topic but not to the same real-time events, they should be harder to separate. The rest of the setup is identical to the setup discussed in \ref{setup}. To keep a clear overlook and because it makes only a slight difference, only cosine similarity is used.
+\subsection{Comparison}
+
+\begin{table}
+    \caption{Comparison of \ac{TF-IDF}, Doc2Vec and \ac{SBERT} on the dataset B. The performance scores are represented in \%.}
+
+    \centering
+
+\begin{tabular}{|c|c|c|c|c|c|c|}
+    \hline
+     &TF-IDF&\multicolumn{3}{c}{Doc2Vec}& \multicolumn{2}{|c|}{SBERT} \\
+      \hline
+    &&50&100&200& A&B \\
+      \hline
+    Threshold&0.06&0.37&0.35&0.29&0.49&0.45\\
+    \hline
+    Accuracy&72.78&60.89&60.44&61.89&82.22&80.89\\
+     \hline
+    Precision&70.06&81.01&79.01&75.85&80.85&78.25\\
+     \hline
+    Recall&79.56&28.44&28.44&34.89&84.44&85.56\\
+     \hline
+    G-Mean&71.86&65.71&64.41&64.94&81.56&79.66\\
+     \hline
+    Duration in s&0.15&18.58&35.74&73.14&87.60&7.90\\
+     \hline
+
+\end{tabular}
+    \label{chapt5:eval_data_b}
+\end{table}
+
+The Doc2Vec, with an accuracy less than 62\%, does not show improvements compared to the previous clusters. The low performance is not astonishing because the separation is more complex than before. With this in mind, it is not surprising that the \ac{SBERT} now outperforms \ac{TF-IDF}. Nevertheless, when looking at the 50 times faster frequency computation, \ac{TF-IDF} reaches a solid performance of a 73\% accuracy. When looking at \ac{SBERT}, model $B$ achieve a similar performance with a duration of under 10\% when compared to model $A$. Therefore, \ac{SBERT} with model $B$ is the choice for applying in the context of \textit{osapiens} news monitoring. However, when it is necessary to save resources, \ac{TF-IDF} will perform exceptionally well.

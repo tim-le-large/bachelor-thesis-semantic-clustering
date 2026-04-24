@@ -1,0 +1,39 @@
+\begin{figure}[!ht]
+  \centering
+
+   \begin{tikzpicture}
+        \begin{axis}[
+            xmin=-2.9, xmax=2.9,
+            ymin=-2.5, ymax=2.5,
+            axis lines=center,
+            axis on top=true,
+            domain=-2.5:2.5,
+            x label style={anchor=west},
+            y label style={anchor=south},
+            ylabel=$y$,
+            xlabel=$x$,
+            legend entries={$f(x) = \frac{1}{2}*x^2$,
+                          $f'(x) = x$,
+                          gradient descent
+                          },
+            legend style={at={(1.1,0.3)},anchor=north east}
+            ]
+        
+            \addplot [mark=none,draw=black,ultra thick] {1/2*x^2};
+            \addplot [mark=none,draw=green,ultra thick] {x};
+            \addplot [
+                domain=-2:0, 
+                samples=100, 
+                color=blue,
+                ultra thick,
+                dashed
+                ]
+                {-x};
+            
+
+        \end{axis}
+        \end{tikzpicture}
+        \caption{Gradient descent by the example of a parabola starting by a random $x=-2$. By means of the derivative of the parabola at $x=-2$ we make a move with the step size of $-f'(x)=2$ until we arrive at the minimum $(0,0)$ with $f'(0) = 0$.}
+  \label{Chap2:gradient}
+
+\end{figure}%

@@ -1,0 +1,113 @@
+\chapter{News Monitoring}
+\label{news_monitoring}
+After evaluating the three models, we can apply them to the data from \textit{osapiens} and look at the process and results. The clustering should now focus on the topic of human rights violations. For this, a specific data set was created, as presented in the this chapter.
+\section{Dataset}
+As mentioned in chapter \ref{data}, the performance of a machine learning algorithm depends, among other things, on a solid data basis. For this project, a set of news articles are given. Where these articles come from and what the data entries contain will be illuminated in this chapter. 
+
+\subsection{Origin}
+Besides the period of this thesis, the University of Mannheim organized a course called \textit{European Master Team Project}. Within this project, students from the master in data science from Mannheim and students from computer science from Cluj in Romania work on a task given by osapiens. This task includes the gathering, pre-processing, and providing of news articles.
+After crawling these news articles from public \ac{RSS} feeds, the data is translated to English and label with respect to the relevance of the content in the context of human rights violations. This content could be accessed via a public \ac{API} containing additional information besides the English content. The query provides all articles between a given start and end date.
+
+\subsection{Analysis}
+To properly work with the data, we analyze the given news articles to determine if they are satisfactory for the task. One database entry consists of the information shown in table \ref{entry_attributes}. Only the attributes content, label, title, and TS are relevant for the further process. The content is used for the embedding. The label helps to filter all articles. Thus, we can embed documents with the proper context. Even though all entries are news articles, the focus lies on using documents concerning human rights violations. With the time stamp, we can pre-process the documents and compare only articles within one specific period. Consequently, the number of overall comparisons decreases.
+
+\begin{table}
+\caption{Attributes of a database entry containing news articles.}
+
+\centering
+\begin{tabular}{|c|c|}
+\hline
+Source  & The URL of the article  \\
+\hline
+Content & The English Document  \\
+\hline
+ID      & An unique ID.  \\
+\hline
+Label   & Category, if the article is relevant for human rights violation (0 or 1)  \\
+\hline
+Title   & Title of the article  \\
+\hline
+TS      & The timestamp of publication in Unix notation  \\
+\hline
+RSS     & The appropriate \ac{RSS} feed URL \\
+\hline
+\end{tabular}
+\label{entry_attributes}
+\end{table}
+
+On the first of December 2022, the database consisted of several articles as shown in table \ref{number_articles}. The relevant articles represent circa 8\% of all articles, which means that the articles have a human rights violation background. With over 850 thousand scraped articles, we received a huge selection for applying the methods for embedding. 
+
+Although the articles are published not only in 2022, most articles scraped are published during the last months. 
+
+\begin{table}
+\caption{Overall number of articles contained in the \textit{osapiens} database.}
+
+\centering
+\begin{tabular}{|c|c|}
+\hline
+Number of  &   \\
+\hline
+All articles & 863325  \\
+\hline
+Relevant articles  & 68959  \\
+\hline
+Relevant articles in 2022   & 57301 \\
+\hline
+\end{tabular}
+\label{number_articles}
+\end{table}
+
+The distribution of articles published in 2022 can be seen in figure \ref{articles_2022}. A massive increase in the number of new articles within October, November, and December can be seen. These months are an excellent basis to test the application for our purpose.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=12cm]{month_2022.eps}
+  \caption{The number of articles released per month in the year 2022 received by the \textit{osapiens} database.}
+  \label{articles_2022}
+\end{figure}
+
+\section{Application}
+
+For applying \ac{TF-IDF} and \ac{SBERT} with the faster model \enquote{all-MiniLM-L6-v2}, we compare the months of October, November, and December with each model. The threshold is given in the evaluation chapter. To compute the number of clusters, we need the collection of bundles. A bundle is a pair of articles with a similarity above the threshold. Every bundle with the same article id can be summarized into one cluster. Assuming we have the following bundles:
+
+\begin{flalign*}
+    \{(1,2), (2,4), (7,6), (4,8)\}
+\end{flalign*}
+
+When merging all bundles containing the duplicate article ids, the resulting clusters look like this:
+
+\begin{flalign*}
+    \{(1,2,4,8), (7,6)\}
+\end{flalign*}
+
+
+Every cluster represents articles referring to the same real-time event. Every new scraped article can be associated with an existing cluster or open a new one. For the osapiens data, the clusters are computed as shown in table \ref{compare_month}.
+
+\begin{table}[b]
+\caption{Comparison of \ac{TF-IDF} and \ac{SBERT} for the articles in October, November, and December.}
+
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+&\multicolumn{3}{c|}{TF-IDF}&\multicolumn{3}{c|}{SBERT}\\
+\hline
+Threshold&\multicolumn{3}{c|}{0.14}&\multicolumn{3}{c|}{0.42}\\
+\hline
+Month & Oct & Nov & Dec & Oct & Nov & Dec \\
+\hline
+Number of articles&9190&2119&57301&9190&2119&57301\\
+\hline
+Number of clusters&709&58&-&127&48&-\\
+\hline
+Articles inside clusters&8482&1522&-&8320&1779&-\\
+\hline
+Duration in s &2,03&0,21&-&39,51&5,65&-\\
+\hline
+\end{tabular}
+\label{compare_month}
+\end{table}
+
+In December, the problem occurred that not the embedding but the cosine similarity takes so long because it has to compute 1.641.673.650 combinations which is to resource intensive. The exact duration could not be recorded because it took over 5 hours. We have two options to overcome this obstacle. On the one hand, the embedding in practice is not made for a whole month but every day. Thus, the number of articles that should embed is decreasing. On the other hand, however, the algorithm will come to a limit because of the exponential increase of calculations compared to the number of articles. 
+
+On the other hand, we could decrease the number of similarity checks by not calculating every similarity. The library \enquote{Faiss} from Facebook AI \autocite{faiss} is a good way to solve the problem. First, it indexes all embeddings and provides resource-saving query methods. The limit is that the algorithm can get a good but not the best solution because it does not check every similarity.
+

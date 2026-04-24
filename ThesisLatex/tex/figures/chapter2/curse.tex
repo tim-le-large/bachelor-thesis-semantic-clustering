@@ -1,0 +1,46 @@
+\begin{figure}
+  \centering
+   \begin{tikzpicture}
+        \draw[step=1cm,black,thick, label=below:text] (0,0) grid (3,1);
+        \node[ label=below:{$n=1, k=2$}] (0) at (1.5,0) {}; 
+        \end{tikzpicture}
+        \hfill
+        \begin{tikzpicture}
+         \draw[step=1cm,black,thick]  grid (3,3);
+        \node[label=below:{$n=2, k=8$}] (0) at (1.5,0) {};  
+    \end{tikzpicture}
+    \hfill
+            \begin{tikzpicture}
+        \foreach \x in{0,...,2}
+        {   \draw[thick] (0,\x ,3) -- (3,\x ,3);
+            \draw[thick] (\x ,0,3) -- (\x ,3,3);
+            \draw[thick] (3,\x ,3) -- (3,\x ,0);
+            \draw[thick] (\x ,3,3) -- (\x ,3,0);
+            \draw[thick] (3,0,\x ) -- (3,3,\x );
+            \draw[thick] (0,3,\x ) -- (3,3,\x );
+        }
+        \draw[thick] (0, 3 ,3) -- (3,3 ,3);
+        \draw[thick] (3,3 ,3) -- (3,3 ,0);
+        \draw[thick] (3,0,3 ) -- (3,3,3 );
+        \node[label=below:{$n=3, k=26$}] (0) at (0.4,-1.2) {};  
+    \end{tikzpicture}
+
+
+    \hspace{0.1cm}
+
+        \begin{tabular}{ |c|c|c|c|c|c|c|c| } 
+        
+        \hline
+        $n$ & $1$ & $2$ & $4$ & $8$ & $16$ & $32$ & $64$  \\
+        \hline
+        $k$ & $2$ & $8$ & $80$ & $6560$ & $43046720$ & $18*10^{14}$ & $34*10^{29}$ \\
+        \hline
+
+        
+        \end{tabular}
+
+        \caption{Visualisation of the potential neighbours ($k$) for one specific dimension ($n$) while showing the exponential increase ($k=3^{n}-1$) of neighbours.}
+  \label{Chap2:curse}
+
+\end{figure}%
+

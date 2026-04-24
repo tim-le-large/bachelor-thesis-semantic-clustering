@@ -1,0 +1,65 @@
+\chapter{Implementation}
+\label{implementation}
+The goal of this thesis is the clustering of news articles in the context of their semantic equality. Calculating the equality can be divided into three steps, which are presented in the following. We choose Python as a programming language since it is well established in the machine learning community. The main reason is the vast range of libraries that optimizes the parallel computation in neural networks using the \ac{GPU} architecture. 
+
+\section{Normalization}
+The first step is to normalize and tokenize the raw document (see \ref{token}). For this we use the library NLTK to process a given document's content in a string. We can transform every case to lowercase with built-in functions and use \acp{RegEx} to remove special characters. Stemming and lemmatization are achieved using NLTK classes like WordNetLemmatizer and PorterStemmer. Finally, the sentence is split up into words that are appended to an array. This step must be repeated for every document we want to compare.
+
+
+\section{TF-IDF}
+We use the library SK-learn for the first embedding method \ac{TF-IDF}. With its given class \textit{TfidfVectorizer}, we can embed all normalized articles in one line of code. The result contains a sparse matrix in the form shown in table \ref{tfvec}. 
+\begin{table}
+\caption{Example result of the \ac{TF-IDF} method for the example ["Hello world"].}
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Document-ID & Word-ID & Frequency \\
+\hline
+0           & 0       & 0.7       \\
+\hline
+0           & 1       & 0.7     \\ 
+\hline
+\end{tabular}
+\label{tfvec}
+\end{table}
+The embedding for one document consists of all frequencies of words included in this document. For example, the embedding $e$ for ["Hello world"] looks like this (see \eqref{emb_tfidf}).
+\begin{flalign}
+  e = 
+  \begin{pmatrix}
+    0.7 \\
+    0.7
+  \end{pmatrix}
+  \label{emb_tfidf}
+\end{flalign}
+
+\section{Doc2Vec}
+This embedding is more complex than \ac{TF-IDF} because we have to train a neural network with \ac{CBOW} and Skip-gram. Nevertheless, the resulting weight matrix can be used as a representation of the documents. With the library Gensim, we can initialize a customizable Doc2Vec model. On the one hand, it can declare the vector size of the document embedding, i.e., the amount of information that can be saved into one embedding. On the other hand, we can declare the number of epochs the model uses to train its vocabulary. Both parameters influence the time of training and thus should be set carefully. The last step is to build the vocabulary and train the network as mentioned in \ref{d2v}. The resulting embedding is a keyed vector in the format shown in table \ref{d2vect}.
+
+\begin{table}
+\caption{Result of the Doc2Vec model with example values.}
+
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Document-ID & Value 1 & Value 2 & ... & Value 80 \\
+\hline
+0           & -0.0034       & -0.07   & ... & 0.023     \\
+\hline
+1           & -0.0545       & 0.002    & ... & 0.344      \\
+\hline
+... & ... & ... & ...& ... \\
+\hline
+\end{tabular}
+\label{d2vect}
+\end{table}
+\section{SBERT}
+With the framework \enquote{sentence-transformers}, the use of \ac{SBERT} is made simple. Nevertheless, first, we have to choose a pre-trained model. This model consists of static word embeddings which we will use to learn contextual embedding. Therefore, we hand over the articles and get the embedding, which looks similar to \ref{d2vect}. However, in contrast to Doc2Vec, one document embedding has a vector size of 768.
+\section{Vector Similarity}
+In this step, we create a similarity matrix consisting of every document comparison. The similarity ranges from $-1$ (not similar) to $1$ (equal). For the euclidean distance \textit{numpy} is used, while for cosine, we can use the utility tools from \enquote{sentence-transformers}. For performance reasons, the comparison has to be done in only one direction. For example, if we compare documents $A$ and $B$, the result for comparison $B$ and $A$ should be the same. Therefore, we only store one half of the matrix of the whole similarities. The results can be visualized in a heatmap like shown in \ref{Chap4:example_sim_matrix}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=8cm]{example_sim_matrix.eps}
+  \caption{Example heatmap of the similarity matrix of five documents compared with each other. The values are mirrored at the main diagonal because the comparison is associative. The comparison of an article with itself results in 1 because of its equality.}
+  \label{Chap4:example_sim_matrix}
+\end{figure}
